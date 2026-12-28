@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to play: a language nobody designed</title>
+<meta name="description" content="Rules and tips for the two games, a guide to the atlas, and every sound of the island to press and hear.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="play.css">
+</head>
+<body>
+<nav class="bar"><a href="index.html">Atlas</a><a href="play.html">Play</a><a href="help.html" aria-current="page">How to play</a><a href="https://github.com/sup-gaurav/a-language-nobody-designed">Source</a></nav>
+<main>
+<section class="band sea"><h1>How to play</h1>
+<p class="lead" style="margin-top:14px">Everything runs in your browser. There is nothing to install, no account, and scores stay on your device. Turn your sound on.</p></section>
+<section class="band paper"><div class="two even"><div>
+<h2>Newcomer</h2>
+<ol class="steps"><li>You arrive in a village and get a short list of phrases with their meanings. Press Hear to listen to each one.</li><li>Press “I’m ready”. The list stays on screen the whole time.</li><li>Answer the questions. Some ask what a phrase means, others ask how to say something. None of the answers are on your list.</li><li>After three villages and 15 questions you get a score.</li></ol>
+<h3>Tips</h3>
+<ul class="steps"><li>Find two phrases that differ in one thing only, such as the heron sleeping and the goat sleeping. What changed between them is the part that means heron or goat.</li><li>Check the vowels first for who. In most villages they carry it, with the consonants carrying what and where.</li><li>Each village has its own dialect, so start again from its own list.</li><li>No question is a trick. Each was checked so that comparing it with your list points to one answer.</li></ul></div><div>
+<h2>Lost</h2>
+<ol class="steps"><li>You wake up in an unknown village and hear three phrases, in the row marked Here.</li><li>Tap any village on the map and press “Ask how they talk here”. You see and hear how it says the same three things, and how alike it is to Here.</li><li>You can ask in eight villages each morning. Asking is free.</li><li>When you think you know, tap the village and press “I woke up here”.</li></ol>
+<h3>Tips</h3>
+<ul class="steps"><li>Neighbours sound alike. Start with villages far apart, then close in on the most similar one.</li><li>100% alike means you found it. No other village says all three phrases the same way.</li><li>The mountains slow people down, so the north and south coasts differ more than distance on the map suggests.</li></ul>
+<h3>Scoring</h3><p class="prose">The right village is worth 1,000 points. A near miss loses a fifth for every village that would have been a closer guess. Five mornings, 5,000 points at most.</p></div></div></section>
+<section class="band violet"><h2>Playing with friends</h2><div class="prose"><p>At the end of a game, press “Copy a link to this same game”. Whoever opens it gets exactly the same questions, so you can compare scores.</p><p>For a harder game, tick “Ears only” before you start. The spelling disappears and you have to go by sound.</p></div></section>
+<section class="band paper"><h2>The atlas</h2><ul class="steps"><li>Choose who, does what and where, and every village on the map shows how it says that.</li><li>Tap a village to hear it and to see which sounds carry which meaning.</li><li>Drag the slider, or press “Play history”, to watch 360 generations of change, from noise to 32 dialects.</li><li>Press “Hear it travel the coast” to hear one phrase in every village in turn.</li></ul></section>
+<section class="band sea"><h2>The sounds</h2><p class="lead">The spelling is the International Phonetic Alphabet. These are all the sounds in use on the island today. Press one to hear it, consonants between two a’s. The English hints are approximate.</p><h3>Vowels</h3><div class="keys" id="k-v"></div><h3>Consonants</h3><div class="keys" id="k-c"></div><p id="load" role="status"></p></section>
+</main>
+<script src="voice.js"></script><script src="core.js"></script><script src="help.js"></script>
+</body>
+</html>

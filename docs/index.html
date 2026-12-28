@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>A language nobody designed</title>
-<meta name="claude:search" content="An interactive linguistic atlas of an imaginary island where small simulated speakers invented a language from random noise and split into 32 dialects. Pick a scene, see how every village says it on a yellow-sea map, hear it spoken, scrub through 360 generations, and check a reconstructed ancestor language against the true one. Also: dialect map, language evolution simulation, conlang, historical linguistics.">
+<meta name="description" content="An interactive linguistic atlas of an imaginary island where small simulated speakers invented a language from random noise and split into 32 dialects. Pick a scene, see how every village says it on a yellow-sea map, hear it spoken, scrub through 360 generations, and check a reconstructed ancestor language against the true one. Also: dialect map, language evolution simulation, conlang, historical linguistics.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="play.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="A language nobody designed"><meta property="og:description" content="Explore 32 dialects invented by neural networks, and play two games in their language."><meta property="og:image" content="https://sup-gaurav.github.io/a-language-nobody-designed/social.png"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<nav class="bar"><a href="index.html" aria-current="page">Atlas</a><a href="play.html">Play</a><a href="help.html">How to play</a><a href="https://github.com/sup-gaurav/a-language-nobody-designed">Source</a></nav>
 <header class="band sea">
   <div class="top">
     <h1>A language nobody designed</h1>
-    <p>The people of this island are small neural networks. They began with random noise, learned to talk by listening to each other, and over 360 generations filled the coasts with dialects. I gave them mouths, ears and something to talk about. The words and the grammar are theirs.</p>
+    <p>The people of this island are small neural networks. They began with random noise, learned to talk by listening to each other, and over 360 generations filled the coasts with dialects. I gave them mouths, ears and something to talk about. The words and the grammar are theirs. <a href="play.html"><b>Play two games in their language.</b></a></p>
   </div>
   <form id="say" aria-label="Choose what the villages say">
     <span>How do you say</span>
@@ -73,6 +76,7 @@
 </section>
 </main>
 <script src="voice.js"></script>
+<script src="core.js"></script>
 <script src="atlas.js"></script>
 </body>
 </html>

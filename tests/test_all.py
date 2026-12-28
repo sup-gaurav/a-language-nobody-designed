@@ -2,7 +2,7 @@
 import sys, json, subprocess, os; sys.path.insert(0,'sim')
 import numpy as np
 from metric import *; import reconstruct as rc
-site=sys.argv[1] if len(sys.argv)>1 else 'page'
+site=sys.argv[1] if len(sys.argv)>1 else 'docs'
 def ok(n): print('ok  ',n)
 # distances
 r=np.zeros(1,REC)[0]; r['c']=np.random.default_rng(0).random((NC,4)); r['vw']=np.random.default_rng(1).random((NV,2)); r['s']=-1; r['s'][:,0]=np.arange(NM)%12; r['s'][:,1]=14+np.arange(NM)%6
@@ -17,8 +17,7 @@ assert len(A['names'])==len(A['island']['sites'])==len({n['n'] for n in A['names
 for v,(f,p) in enumerate(zip(A['island']['found'],A['island']['parent'])): assert p<0 or A['island']['found'][p]<f; assert not any(x['v']==v and x['g']<f for x in S)
 ok('every village has a unique name, a full phrasebook, an older parent, and says nothing before it exists')
 # page (JavaScript) and analysis (Python) must read every phrase identically
-js='''const fs=require("fs");let s=fs.readFileSync("page/atlas.js","utf8");const cut=s.indexOf("// ---- which part");
-const f=new Function("document",s.slice(1,cut)+";return decode");const d=f({getElementById(){}});const S=JSON.parse(fs.readFileSync(process.argv[1]+"/speech.json"));
+js='''const fs=require("fs");const f=new Function("document",fs.readFileSync("docs/core.js","utf8")+";return decode");const d=f({getElementById(){}});const S=JSON.parse(fs.readFileSync(process.argv[1]+"/speech.json"));
 console.log(JSON.stringify(S.map(r=>{const l=d(r);return l.say.map(w=>w.map(x=>l.ipa[x]).join("")).join(" ")})))'''
 J=json.loads(subprocess.run(['node','-e',js,site],capture_output=True,text=True,check=True).stdout); bad=0
 for x,t in zip(S,J):
@@ -27,7 +26,7 @@ for x,t in zip(S,J):
     py=' '.join(''.join(T[12 if c=='-' else ord(c)-97 if c>='a' else ord(c)-51] for c in w) for w in x['s'].split(' ')); bad+=py!=t
 assert bad==0,(bad,py[:80],t[:80]); ok(f'JavaScript and Python transcribe all {len(S)*NM:,} phrases identically')
 # the voice: measured resonances of the five cardinal vowels
-code='''eval(require("fs").readFileSync("page/voice.js","utf8")+";global.S=speakSamples");const x=S([[null,[+process.argv[1],+process.argv[2]]],[null,[+process.argv[1],+process.argv[2]]]],22050);process.stdout.write(Buffer.from(x.buffer))'''
+code='''eval(require("fs").readFileSync("docs/voice.js","utf8")+";global.S=speakSamples");const x=S([[null,[+process.argv[1],+process.argv[2]]],[null,[+process.argv[1],+process.argv[2]]]],22050);process.stdout.write(Buffer.from(x.buffer))'''
 from scipy.linalg import solve_toeplitz
 for n,h,b,f1,f2 in [('i',1,.05,(230,380),(1950,2450)),('e',.62,.05,(400,560),(1800,2300)),('a',.03,.35,(620,850),(1200,1650)),('o',.66,.97,(360,520),(700,1050))]:
     x=np.frombuffer(subprocess.run(['node','-e',code,str(h),str(b)],capture_output=True,check=True).stdout,'<f4'); assert np.isfinite(x).all() and .5<np.abs(x).max()<=1

@@ -14,7 +14,7 @@ else
   for f in main iso rep ctl; do [ -f data/$f.bin ] || gunzip -k data/$f.bin.gz; done
 fi
 mkdir -p data/iso_out
-python3 sim/export.py main 10 page
+python3 sim/export.py main 10 docs
 python3 sim/export.py iso 10 data/iso_out
 python3 sim/compare.py rep ctl
 python3 sim/finish.py

@@ -1,7 +1,7 @@
 """Turn a run into what the page needs, plus the measurements quoted in it."""
 import sys,json; sys.path.insert(0,'sim'); from metric import *; import reconstruct as rc
 from scipy.stats import spearmanr
-run=sys.argv[1]; STEP=int(sys.argv[2]) if len(sys.argv)>2 else 10; out=sys.argv[3] if len(sys.argv)>3 else 'page'
+run=sys.argv[1]; STEP=int(sys.argv[2]) if len(sys.argv)>2 else 10; out=sys.argv[3] if len(sys.argv)>3 else 'docs'
 I=json.load(open('data/island.json')); R=load(f'data/{run}.bin'); G=int(R['g'].max()); G-=G%STEP; V=len(I['sites']); at={(int(r['g']),int(r['v'])):r for r in R}
 found,parent=I['found'],I['parent']; first=parent.index(-1); gens=list(range(0,G+1,STEP)); st={}
 log=np.array([l.split() for l in open(f'data/{run}.log')],float)

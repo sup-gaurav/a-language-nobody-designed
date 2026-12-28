@@ -1,5 +1,5 @@
 // node tests/browser.js [site folder]  - drives the page as a visitor would
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert');const dir=process.argv[2]||'page';
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert');const dir=process.argv[2]||'docs';
 (async()=>{const T={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json'};const s=http.createServer((q,r)=>{const f=path.join(dir,q.url==='/'?'index.html':q.url);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type',T[f.split('.').pop()]||'');r.end(fs.readFileSync(f))}).listen(8124);
 const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),errs=[];
 for(const [w,h] of [[1360,900],[720,900],[360,740]]){const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>errs.push(w+': '+e.message));

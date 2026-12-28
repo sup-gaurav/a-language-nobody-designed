@@ -7,18 +7,60 @@ ancestral language from its living descendants and then look at the answer.
 
 ![The atlas](docs/atlas.png)
 
-`page/` is the interactive atlas: pick a scene ("the heron sleeps by the fire"), see and hear how every village
-says it, scrub through 360 generations.
+## Play it
 
-## View it
+**https://sup-gaurav.github.io/a-language-nobody-designed/**
 
-The page loads its data with `fetch`, so it needs a web server rather than a double-click:
+Free, in any modern browser, on a computer or phone. No account and nothing to install. Turn your sound on.
+
+### Newcomer: learn the language
+
+1. You arrive in a village and get a short list of phrases with their meanings. Press **Hear** to listen.
+2. Press **I'm ready**. The list stays on screen.
+3. Answer questions about scenes that are *not* on the list: what does this mean, or how do you say that?
+4. Three villages, three dialects, 15 questions. Guessing scores about 4.
+
+*Tip:* find two phrases that differ in one thing only. Whatever changed between them is the part that carries that
+meaning. In most villages the vowels say who, and the consonants say what and where.
+
+### Lost: work out where you are
+
+1. You wake up in an unknown village and hear three phrases.
+2. Tap a village on the map and press **Ask how they talk here** to hear how it says the same three things, and how
+   alike it is. You can ask in eight villages each morning.
+3. When you think you know, tap the village and press **I woke up here**.
+4. The right village scores 1,000. A miss loses a fifth for every village that would have been a closer guess.
+   Five mornings, 5,000 points at most. Random guessing scores about 800.
+
+*Tip:* neighbours sound alike. Start far apart, then close in on the most similar village.
+
+### More ways to play
+
+- **Challenge a friend.** "Copy a link to this same game" gives them exactly the same questions.
+- **Ears only** hides the spelling, so you have to go by sound.
+- **The atlas** is the front page. Pick a scene, hear how all 32 villages say it, and drag the slider through 360
+  generations of history.
+- **[How to play](https://sup-gaurav.github.io/a-language-nobody-designed/help.html)** has every sound of the island to
+  press and hear, with English hints.
+
+The phrases are the real recordings from the simulation. Every Newcomer question is checked when the game is dealt:
+a simple reasoning program must be able to pick the answer, with a clear margin, using only the phrases on your list.
+
+## Host or run it yourself
+
+The website is the `docs/` folder: plain files with no build step. To run it on your own computer:
 
 ```bash
-python3 -m http.server 8000 --directory page
+python3 -m http.server 8000 --directory docs
 ```
 
-Then open http://localhost:8000. To put it online, serve the `page/` folder from any static host.
+Then open http://localhost:8000. Opening the files by double-clicking won't work, because the pages fetch their data.
+
+To host your own copy, fork the repository, then in **Settings → Pages** choose **Deploy from a branch**, branch
+`main`, folder `/docs`, and press **Save**. The site appears at `https://<your-username>.github.io/<repository>/`
+after a minute or two. Every push to `main` updates it. In a fork, also change the address in `docs/play.js` (`SITE`)
+so that shared links point to your copy.
+
 The two typefaces (Andika and Gentium Book Plus, both made by SIL for minority-language work) come from Google Fonts.
 
 ## What happened
@@ -95,11 +137,17 @@ After that, a small share of what a newcomer hears comes from other villages, fa
 | `sim/compare.py` | Side experiments: eight other islands, and newcomers who hear everything |
 | `sim/finish.py` | Folds the side experiments and the two paragraphs in `sim/text.json` into the page data |
 
-### The page (`page/`)
+### The website (`docs/`)
 
-Plain HTML, CSS and JavaScript with no build step. `voice.js` is a small formant synthesiser driven by the
-villages' mouth positions, so a half-shifted vowel sounds half-shifted. `atlas.js` works out which part of a scene
-each sound belongs to by changing one part at a time and seeing which sounds move.
+| File | Does |
+|---|---|
+| `index.html`, `atlas.js` | The atlas |
+| `play.html`, `play.js` | The two games |
+| `rules.js` | The rules of the games, separate from the screen so they can be tested |
+| `help.html`, `help.js` | How to play, and the sound guide |
+| `core.js` | Shared by all pages: decoding the recordings, which sound carries which meaning, the map |
+| `voice.js` | A small formant synthesiser driven by the villages' mouth positions, so a half-shifted vowel sounds half-shifted |
+| `atlas.json`, `speech.json` | The island, the measurements, and every phrase of every village at every tenth generation |
 
 ## Rerun it
 
@@ -131,12 +179,22 @@ python3 tests/test_all.py
 ```
 
 ```bash
+node tests/games.js
+```
+
+```bash
 node tests/browser.js
+```
+
+```bash
+node tests/play.js
 ```
 
 The first checks the distance measure, the tree builder, the reconstruction on a case with a known answer, the page
 data, that Python and JavaScript transcribe every recorded phrase identically, and that synthesised vowels have
-realistic resonances. The second drives the page in a browser at three widths and needs Playwright.
+realistic resonances. The second deals 300 of each game and checks they are fair, solvable and repeatable. The last two
+need Playwright: they drive the atlas, and play both games from start to finish at desktop and phone sizes. Give
+`tests/play.js` a web address to test the live site.
 
 ## Read it with care
 

@@ -1,0 +1,30 @@
+.bar{display:flex;flex-wrap:wrap;gap:2px 8px;padding:6px max(calc(5vw - 12px),4px,calc((100% - 1240px)/2 - 12px));background:var(--violet)}
+.bar a{color:var(--onv);text-decoration:none;padding:9px 12px;min-height:44px;border-radius:4px}.bar a:hover{text-decoration:underline}.bar a[aria-current]{background:var(--onv);color:#241352;font-weight:700}.bar a:focus-visible{outline-color:#ff9a8f}
+a{color:inherit}
+#game .band{padding-block:clamp(22px,3vw,44px)}
+#game h1{max-width:18ch;margin-bottom:.35em}.lead{max-width:62ch;margin-bottom:24px}
+.pick{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.pick article{background:var(--paper);border-radius:4px;padding:24px 26px;display:flex;flex-direction:column;align-items:flex-start}
+.pick h2{font-size:34px;margin-bottom:.3em}.pick p{margin-bottom:14px}.pick button{margin-top:auto}
+.opts{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}.opts label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.opts input{width:22px;height:22px;accent-color:var(--ink)}
+.play{display:grid;gap:24px 40px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.play{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.sheet{background:var(--paper);border-radius:4px;padding:20px 22px}.sheet h2{font-size:26px;margin-bottom:.5em}
+.top2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;align-items:baseline;margin-bottom:16px}.top2 h1{font-size:clamp(28px,3.4vw,42px)!important;max-width:none!important;margin:0!important}.top2 p{margin:0}
+.notes{list-style:none;margin:0;padding:0}.notes li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;padding:7px 0;border-top:1px solid var(--rule)}.notes li:first-child{border:0}
+.notes .ipa{font-size:26px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}.notes small{display:block;font-size:16px;line-height:1.35}
+button.hear{padding:4px 12px;font-size:15px;background:transparent;color:var(--ink);border-color:var(--ink)}button.hear:hover{background:var(--ink);color:var(--paper)}
+.ask{font-size:19px;margin-bottom:14px}.ask .ipa{font-size:40px;display:block;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.ans{display:grid;gap:10px}.ans>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.ans button.o{text-align:left;background:var(--paper);color:var(--ink);font-size:18px;padding:8px 16px}.ans button.o:hover:enabled{background:var(--sea);color:var(--ink)}.ans .ipa{font-size:25px;white-space:normal;overflow-wrap:anywhere}
+button:disabled{cursor:default}.ans button.o:disabled{opacity:.55}.ans button.right:disabled{opacity:1;background:var(--where);color:var(--paper);border-color:var(--where)}.ans button.wrong:disabled{opacity:1;background:var(--who);color:var(--paper);border-color:var(--who)}
+.right .who,.right .does,.right .where,.wrong .who,.wrong .does,.wrong .where{color:inherit}
+.said{margin:16px 0 0}.said p{margin-bottom:12px}.said .ipa{font-size:28px;white-space:normal}
+.lost{display:grid;gap:14px 28px;grid-template-columns:minmax(0,1fr)}@media(min-width:1000px){.lost{grid-template-columns:minmax(0,1fr) 400px;align-items:start}}
+@media(max-width:480px){.bar{gap:0}.bar a{padding:9px 9px;font-size:16px}}
+@media(max-width:899px){#q.now{order:-1}}
+#lostt{width:100%;table-layout:fixed}#lostt th:first-child{width:27%}#lostt button{display:block;white-space:normal;width:100%;padding:4px 6px;font-size:19px;line-height:1.15;background:transparent;color:var(--ink);border:1px solid var(--rule);text-align:left;overflow-wrap:anywhere}#lostt button:hover{background:var(--sea)}#lostt tr.me button{font-weight:700;border-color:var(--ink)}#lostt td{padding:5px 5px 5px 0;white-space:normal}#lostt th{padding:7px 8px 7px 0;font-size:15px;color:var(--ink)}#lostt thead th{font-size:14px;color:var(--soft)}#lostt tr.me td,#lostt tr.me th{font-weight:700;border-bottom:2px solid var(--ink)}
+.alike{display:block;font-size:14px;font-variant-numeric:tabular-nums}.alike b{display:block;height:6px;background:var(--does);border-radius:3px;margin-top:3px;min-width:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.row p{margin:0;flex:1 1 100%}
+.big2{font:700 clamp(56px,9vw,104px)/1 "Gentium Book Plus",serif;margin:0 0 .1em}
+.bars{list-style:none;margin:20px 0;padding:0;max-width:620px}.bars li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:14px;align-items:center;padding:5px 0}.bars b{display:block;height:18px;background:var(--ink);border-radius:2px;min-width:2px}
+.keys{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:0 0 28px}.keys button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.25;border-width:1px}.keys .ipa{font-size:28px;min-width:1.2em}.keys button:hover{background:var(--sea)}
+.steps{max-width:66ch;padding-left:1.3em}.steps li{margin-bottom:.6em}
