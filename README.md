@@ -161,3 +161,7 @@ other landing villages, `ctl` the villages whose newcomers hear everything.
 
 The central idea, that languages become structured because they must pass through learners who hear only part of
 them, is Simon Kirby's iterated learning model. The rest of the setup is in that tradition.
+
+## License
+
+MIT, for the code and the recorded data. See [LICENSE](LICENSE).
