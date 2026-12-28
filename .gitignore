@@ -1,0 +1,9 @@
+*.bin
+__pycache__/
+sim/sim
+sim/simx
+data/iso_out/
+data/tmp/
+data/site/
+data/mds.npy
+data/island.png

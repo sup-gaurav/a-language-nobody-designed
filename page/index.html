@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A language nobody designed</title>
+<meta name="claude:search" content="An interactive linguistic atlas of an imaginary island where small simulated speakers invented a language from random noise and split into 32 dialects. Pick a scene, see how every village says it on a yellow-sea map, hear it spoken, scrub through 360 generations, and check a reconstructed ancestor language against the true one. Also: dialect map, language evolution simulation, conlang, historical linguistics.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header class="band sea">
+  <div class="top">
+    <h1>A language nobody designed</h1>
+    <p>The people of this island are small neural networks. They began with random noise, learned to talk by listening to each other, and over 360 generations filled the coasts with dialects. I gave them mouths, ears and something to talk about. The words and the grammar are theirs.</p>
+  </div>
+  <form id="say" aria-label="Choose what the villages say">
+    <span>How do you say</span>
+    <label class="who"><span class="vh">Who</span><select id="s-who"></select></label>
+    <label class="does"><span class="vh">Does what</span><select id="s-does"></select></label>
+    <label class="where"><span class="vh">Where</span><select id="s-where"></select></label>
+    <button type="button" id="b-any">Another scene</button>
+    <button type="button" id="b-walk">Hear it travel the coast</button>
+  </form>
+</header>
+<main>
+<section class="sea mapband" aria-label="Map of the island">
+  <div id="map"><canvas id="tint" aria-hidden="true"></canvas><svg id="svg" role="group" aria-label="Villages and what they say"></svg><p id="load">Fetching the recordings</p></div>
+  <div id="time">
+    <button type="button" id="b-play" aria-label="Play the island's history">Play history</button>
+    <input type="range" id="gen" min="0" max="360" step="10" value="360" aria-label="Generation">
+    <output id="when" for="gen"></output>
+    <p>Land colour shows how villages speak: the closer the tint, the closer the speech. The north and south coasts are drifting apart, with the mountains between them.</p>
+  </div>
+  <aside id="card" aria-live="polite"></aside>
+</section>
+
+<section class="band paper" id="grammar">
+  <h2 id="h-grammar">Consonants say what happens, vowels say who</h2>
+  <div class="two">
+    <div class="prose" id="p-grammar"></div>
+    <figure><div class="scroll"><table id="para"></table></div><figcaption id="c-para"></figcaption></figure>
+  </div>
+</section>
+
+<section class="band violet" id="birth">
+  <h2 id="h-birth"></h2>
+  <div class="two flip">
+    <figure><svg id="wug" class="chart" role="img" aria-label="Line chart of how often newcomers say an unheard scene correctly, by generation"></svg><figcaption>How often a newcomer’s phrase matches the usual phrase of its peers, in the landing village. Thin line: scenes it had heard from its elders.</figcaption></figure>
+    <div class="prose" id="p-birth"></div>
+  </div>
+  <div class="scroll"><table id="stages"></table></div>
+</section>
+
+<section class="band paper" id="laws">
+  <h2 id="h-laws"></h2>
+  <div class="prose" id="p-laws"></div>
+  <div class="scroll"><table id="lawt"></table></div>
+</section>
+
+<section class="band sea" id="recon">
+  <h2 id="h-recon"></h2>
+  <div class="two">
+    <div class="prose" id="p-recon"></div>
+    <figure><svg id="curve" class="chart" role="img" aria-label="Distance between the reconstruction and the true ancestral language, by generation"></svg><figcaption>Distance from the reconstruction to what the landing village really said at each generation. Lower is closer.</figcaption></figure>
+  </div>
+  <div id="answer"></div>
+</section>
+
+<section class="band paper" id="made">
+  <h2>What I put in, and what I didn’t</h2>
+  <div class="two even" id="p-made"></div>
+</section>
+</main>
+<script src="voice.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

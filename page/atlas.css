@@ -1,0 +1,55 @@
+:root{color-scheme:light dark;
+  --sea:light-dark(#f6cc33,#2c1a63);--sea2:light-dark(#e3b412,#3d2784);--paper:light-dark(#fff,#150c30);--land:light-dark(#fffdf4,#4a4263);
+  --ink:light-dark(#241352,#f7efd2);--soft:light-dark(#5b4a8c,#bdb0df);--rule:light-dark(#24135233,#f7efd233);
+  --violet:light-dark(#2f1a6e,#0d0722);--onv:#f7efd2;
+  --who:light-dark(#c4122f,#ff9a8f);--does:light-dark(#2b2bbf,#a9b8ff);--where:light-dark(#00695c,#7fe0c4);--none:light-dark(#241352,#f7efd2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Andika,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Gentium Book Plus","Charis SIL",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,56px)}h2{font-size:clamp(28px,3.4vw,42px);max-width:22ch;margin-bottom:.6em}
+p{margin:0 0 1em}.prose{max-width:62ch}.prose p:last-child{margin-bottom:0}
+i,.ipa{font-family:"Gentium Book Plus","Charis SIL","Noto Serif",serif;font-style:normal}
+.ipa{font-size:1.12em;white-space:nowrap}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.sea{background:var(--sea)}.paper{background:var(--paper)}
+.violet{background:var(--violet);color:var(--onv);--ink:var(--onv);--soft:#cfc3ee;--rule:#f7efd233;--who:#ff9a8f;--does:#b3c0ff;--where:#7fe0c4;--none:#f7efd2}
+header.band{padding-block:clamp(22px,2.6vw,38px) 14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 48px;margin-bottom:16px}.top p{margin:0;max-width:66ch;font-size:16px;line-height:1.5}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}}
+#say{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:18px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+select,button{font:inherit;font-size:17px;min-height:44px;border-radius:4px;color:var(--ink);background:var(--paper);border:2px solid currentColor;padding:4px 14px;cursor:pointer}
+select{font-weight:700;padding-right:8px}label.who select{color:var(--who)}label.does select{color:var(--does)}label.where select{color:var(--where)}
+button{background:var(--ink);color:var(--sea);border-color:var(--ink)}button:hover{background:var(--paper);color:var(--ink)}
+:focus-visible{outline:3px solid var(--who);outline-offset:2px}
+.mapband{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;padding:0 max(2vw,8px) 26px;max-width:none}
+@media(min-width:1000px){.mapband{grid-template-columns:minmax(0,1fr) 330px;padding-right:max(5vw,16px)}#card{align-self:center;grid-area:1/2}#time{grid-row:2}}
+#map{position:relative;aspect-ratio:272/184}
+#map canvas,#map svg{position:absolute;inset:0;width:100%;height:100%;display:block}#svg{overflow:visible}
+#load{position:absolute;inset:40% 0 auto;text-align:center;margin:0}
+#svg .v{cursor:pointer}#svg text{font-family:"Gentium Book Plus","Charis SIL",serif;fill:var(--ink)}
+#svg .v:focus{outline:none}#svg .v:focus-visible circle.hit,#svg .v:hover circle.hit{fill:var(--ink);fill-opacity:.14}
+.who{color:var(--who)}.does{color:var(--does)}.where{color:var(--where)}
+#svg tspan.who{fill:var(--who)}#svg tspan.does{fill:var(--does)}#svg tspan.where{fill:var(--where)}
+#time{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:10px;max-width:1240px;width:100%;margin-inline:auto;padding-inline:8px}
+#gen{flex:1 1 260px;height:44px;accent-color:var(--ink)}#when{flex:1 1 300px;font-size:16px;line-height:1.4}#time p{flex:1 1 100%;margin:0;font-size:15px;line-height:1.45;max-width:90ch}
+#card{background:var(--paper);padding:20px 22px;border-radius:4px;margin:8px}
+#card h3{font:700 30px/1.1 "Gentium Book Plus",serif;margin:0 0 4px}#card p{margin:0 0 12px;font-size:15px;line-height:1.5}
+#card .big{font-size:40px;line-height:1.15;margin:0 0 10px;overflow-wrap:anywhere;white-space:normal}
+#card ul{list-style:none;margin:0 0 12px;padding:0;font-size:15px}#card li{padding:2px 0}
+.two{display:grid;gap:28px 56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.two.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+figure{margin:0}figcaption{font-size:14px;line-height:1.45;color:var(--soft);margin-top:10px;max-width:70ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th{font-weight:400;font-size:14px;line-height:1.25;color:var(--soft);text-align:left;padding:6px 14px 6px 0;vertical-align:baseline}
+tbody th{border-top:1px solid var(--rule);vertical-align:middle}
+td{padding:7px 14px 7px 0;border-top:1px solid var(--rule);font-size:20px;white-space:nowrap}td small{font-size:14px;color:var(--soft)}
+#stages{margin-top:34px}#para td{font-size:18px;padding-right:10px}#para th{padding-right:10px}
+.chart{width:100%;height:300px;display:block;overflow:visible}#curve{height:390px}.chart text{font:14px Andika,sans-serif;fill:var(--ink)}
+#lawt td{text-align:center;padding:5px 2px;font-size:19px;border-top:0}#lawt td:first-child{font-size:28px;font-weight:700;padding-right:14px}#lawt td b{display:block;border-radius:3px;font-weight:400;padding:3px 0;min-width:29px}
+#lawt th{writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 0;font-size:13px;height:88px;text-align:left;white-space:nowrap}
+#answer{margin-top:34px;display:grid;gap:10px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+#answer div{border-top:3px solid var(--ink);padding-top:10px}#answer .ipa{font-size:34px;display:block;line-height:1.2;white-space:normal;overflow-wrap:anywhere}#answer p{font-size:15px;margin:0}
+h3{font:700 23px/1.2 "Gentium Book Plus",serif;margin:0 0 .5em}#p-made ul{margin:0;padding-left:1.1em}#p-made li{margin-bottom:.55em}
+@media(max-width:600px){#card .big{font-size:32px}td{font-size:18px}.scroll .name{position:sticky;left:0;background:var(--paper)}.violet .scroll .name{background:var(--violet)}}
